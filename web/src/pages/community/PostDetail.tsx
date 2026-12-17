@@ -18,6 +18,7 @@ import {
   type Post,
 } from '../../data/community'
 import { openSignIn } from '../../lib/auth'
+import { usePageMeta } from '../../lib/seo'
 import ComingSoon from '../ComingSoon'
 import { Difficulty, Reward } from './CommunityList'
 import { GreyCard, PostAuthor, ReplyCard, Tag } from './shared'
@@ -390,6 +391,16 @@ export default function PostDetail() {
   const ready = useCommunityReady()
   const [editing, setEditing] = useState(false)
   const found = !!post
+  usePageMeta({
+    title: post?.title ?? 'Community',
+    description: post
+      ? post.kind === 'challenges'
+        ? `${post.title}: a ${post.difficulty} challenge in ${post.game}. ${post.rules[0] ?? ''}`
+        : post.body || `${post.title} by ${post.author.name}`
+      : undefined,
+    image: post?.kind === 'creations' ? post.images[0] : undefined,
+    noindex: !post,
+  })
   useEffect(() => {
     if (found && id) countView(id)
   }, [found, id])

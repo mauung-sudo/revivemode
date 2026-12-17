@@ -4,6 +4,7 @@ import AddGameCard from '../components/AddGameCard'
 import TvCard from '../components/TvCard'
 import { useGamesByIds } from '../lib/catalog'
 import { library } from '../lib/libraryStore'
+import { usePageMeta } from '../lib/seo'
 
 export function BackButton({ onClick, label = 'BACK' }: { onClick: () => void; label?: string }) {
   return (
@@ -26,6 +27,7 @@ export function PrimaryButton({ children, ...props }: React.ButtonHTMLAttributes
 }
 
 export default function NewCollection() {
+  usePageMeta({ title: 'New collection', noindex: true })
   const navigate = useNavigate()
   const [name, setName] = useState('')
   const [ids, setIds] = useState<string[]>([])

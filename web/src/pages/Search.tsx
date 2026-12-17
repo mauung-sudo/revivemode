@@ -4,12 +4,14 @@ import FilterBar from '../components/FilterBar'
 import GameGrid from '../components/GameGrid'
 import { useGames } from '../lib/catalog'
 import { useFilteredGames } from '../lib/gameFilter'
+import { usePageMeta } from '../lib/seo'
 
 const TABS = ['Games', 'Discussions', 'Challenges', 'Fan creations'] as const
 
 // Universal search overlay: empty → typing → found.
 // Discussions/Challenges/Fan creations counts come from the community flow later.
 export default function Search() {
+  usePageMeta({ title: 'Search', noindex: true })
   const navigate = useNavigate()
   const input = useRef<HTMLInputElement>(null)
   const { filters, update, results } = useFilteredGames(useGames())

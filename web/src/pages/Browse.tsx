@@ -5,6 +5,7 @@ import { genreBySlug, platformBySlug } from '../data/games'
 import { useGames } from '../lib/catalog'
 import { useFilteredGames } from '../lib/gameFilter'
 import ComingSoon from './ComingSoon'
+import { usePageMeta } from '../lib/seo'
 
 function PlatformBanner({ name, banner }: { name: string; banner?: string }) {
   if (banner) return <img src={banner} alt={name} className="h-[104px] w-full rounded-lg object-cover object-left max-md:h-auto" />
@@ -33,6 +34,14 @@ export default function Browse({ kind }: { kind: 'platform' | 'genre' }) {
   const { slug = '' } = useParams()
   const platform = kind === 'platform' ? platformBySlug(slug) : undefined
   const genre = kind === 'genre' ? genreBySlug(slug) : undefined
+  const name = platform ? platform.name : genre ? genre.name : null
+  usePageMeta({
+    title: name ? `${name} games` : 'Games',
+    description: name
+      ? `Play ${platform ? `${name} classics` : `retro ${name.toLowerCase()} games`} in your browser on Revive Mode: free homebrew, or load a copy you own. No downloads, no setup.`
+      : undefined,
+    noindex: !name,
+  })
   const all = useGames()
   const base = all.filter((g) => (platform ? g.platform === platform.name : genre ? g.genre === genre.name : false))
   const { filters, update, results } = useFilteredGames(base)

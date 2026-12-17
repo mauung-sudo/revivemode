@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { SortButton, Toolbar } from '../../components/FilterBar'
-import { refreshPosts, TAGS, usePosts, type Challenge, type Creation, type Discussion, type Section } from '../../data/community'
+import { refreshPosts, SECTIONS, TAGS, usePosts, type Challenge, type Creation, type Discussion, type Section } from '../../data/community'
+import { usePageMeta } from '../../lib/seo'
 import type { SortKey } from '../../lib/gameFilter'
 import { AuthorBadge, GreyCard, Pagination, PointerRight, SectionHeader } from './shared'
 
@@ -12,6 +13,11 @@ const TABS: Record<Section, string[]> = {
 }
 const SEARCH: Record<Section, string> = { discussions: 'Search discussions', challenges: 'Explore Challenges', creations: 'Explore fan creations' }
 const PER_PAGE = 6
+const SECTION_DESCRIPTIONS: Record<Section, string> = {
+  discussions: 'Talk retro games with other players: favourite soundtracks, hidden secrets, tips and recommendations.',
+  challenges: 'Take on community challenges in classic games, post your score and climb the leaderboard.',
+  creations: 'Fan art, maps, pixel art and mods made by the Revive Mode community.',
+}
 
 function Stat({ icon, n }: { icon: string; n: number }) {
   return (
@@ -130,6 +136,12 @@ function AuthorBadgeMini({ c }: { c: Creation }) {
 export default function CommunityList() {
   const { section } = useParams() as { section: Section }
   const posts = usePosts()
+  const label = SECTIONS.find((s) => s.id === section)?.label ?? 'Community'
+  usePageMeta({
+    title: `Community ${label}`,
+    description: SECTION_DESCRIPTIONS[section],
+    noindex: !SECTION_DESCRIPTIONS[section],
+  })
   // Pick up other people's new posts each time a section is opened.
   useEffect(() => {
     refreshPosts()

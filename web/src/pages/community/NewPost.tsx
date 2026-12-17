@@ -5,6 +5,7 @@ import { addPost, SECTIONS, type Challenge, type Section } from '../../data/comm
 import { hasBackend } from '../../lib/supabase'
 import { openSignIn, useAuth } from '../../lib/auth'
 import { BackButton, PrimaryButton } from '../NewCollection'
+import { usePageMeta } from '../../lib/seo'
 
 const TOOLS = [
   { label: 'List', icon: '/assets/community/toolbar/list.svg', insert: '\n- ' },
@@ -24,6 +25,7 @@ export default function NewPost() {
   const { section } = useParams() as { section: Section }
   const navigate = useNavigate()
   const meta = SECTIONS.find((s) => s.id === section)
+  usePageMeta({ title: meta?.newTitle ?? 'New post', noindex: true })
   const body = useRef<HTMLTextAreaElement>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const [title, setTitle] = useState('')

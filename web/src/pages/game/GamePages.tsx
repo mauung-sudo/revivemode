@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import EmulatorFrame from '../../components/EmulatorFrame'
+import { gameInfo } from '../../data/gameDetails'
 import type { MockGame } from '../../data/games'
+import { absoluteUrl, usePageMeta } from '../../lib/seo'
 import { useGame as useCatalogGame } from '../../lib/catalog'
 import { library } from '../../lib/libraryStore'
 import { getLocalRom, romUrl, setLocalRom } from '../../lib/localRom'
@@ -38,6 +40,37 @@ function useGame() {
   return useCatalogGame(id)
 }
 
+// Search and sharing tags for a game's pages; the player page points search
+// engines at the details page so the two don't compete.
+function useGameMeta(game: MockGame | undefined, player = false) {
+  const info = game ? gameInfo(game) : null
+  const free = !!game?.file
+  usePageMeta(
+    game && info
+      ? {
+          title: player ? `Play ${game.title}` : `${game.title} (${game.year}) · ${game.platform}`,
+          description: `${free ? 'Play' : 'Play your own copy of'} ${game.title} (${game.year}, ${game.platform}) in your browser. ${info.plot}`,
+          path: `/games/${game.id}`,
+          image: game.cover,
+          jsonLd: {
+            '@type': 'VideoGame',
+            name: game.title,
+            url: absoluteUrl(`/games/${game.id}`),
+            image: absoluteUrl(game.cover),
+            description: info.plot,
+            gamePlatform: game.platform,
+            genre: game.genre,
+            datePublished: String(game.year),
+            ...(info.publisher && info.publisher !== '—' ? { publisher: { '@type': 'Organization', name: info.publisher } } : {}),
+            playMode: game.players > 1 ? ['SinglePlayer', 'MultiPlayer'] : 'SinglePlayer',
+            numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: game.players },
+            ...(game.license ? { license: game.license } : {}),
+          },
+        }
+      : { title: 'Game not found', noindex: true },
+  )
+}
+
 // Blurred cover behind the info block (design: bg-thumbnail).
 function Backdrop({ game }: { game: MockGame }) {
   return (
@@ -50,6 +83,7 @@ function Backdrop({ game }: { game: MockGame }) {
 
 export function GameDetails() {
   const game = useGame()
+  useGameMeta(game)
   if (!game) return <ComingSoon />
   return (
     <div className="bg-[#262626]">
@@ -71,6 +105,7 @@ type Source = { url: string; name: string } | null
 
 export function GamePlayer() {
   const game = useGame()
+  useGameMeta(game, true)
   const [params] = useSearchParams()
   const shell = useRef<HTMLDivElement>(null)
   const fileInput = useRef<HTMLInputElement>(null)

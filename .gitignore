@@ -3,6 +3,8 @@ dist/
 .env
 .env.*
 !.env.example
+# Public build settings only (site address, Search Console code): never secrets.
+!web/.env.production
 .DS_Store
 *.log
 .claude/settings.local.json

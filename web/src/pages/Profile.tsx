@@ -7,6 +7,7 @@ import { DEFAULT_SETTINGS, resetSettings, updateSettings, useSettings, type Sett
 import { ContinuePlaying } from './Library'
 import { hasBackend } from '../lib/supabase'
 import { openSignIn, signOut, updateDisplayName, useAuth } from '../lib/auth'
+import { usePageMeta } from '../lib/seo'
 
 const STATS = [
   ['15', 'Level'],
@@ -318,6 +319,7 @@ function OtherSettings({ tab, s, set }: { tab: Tab; s: Settings; set: (p: Partia
 }
 
 export default function Profile() {
+  usePageMeta({ title: 'Profile', noindex: true })
   const navigate = useNavigate()
   const s = useSettings()
   const { profile } = useAuth()

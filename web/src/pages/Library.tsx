@@ -8,6 +8,7 @@ import type { MockGame } from '../data/games'
 import { useGame, useGamesByIds } from '../lib/catalog'
 import { useFilteredGames } from '../lib/gameFilter'
 import { library, useLibrary } from '../lib/libraryStore'
+import { usePageMeta } from '../lib/seo'
 
 export function ContinuePlaying() {
   const { lastPlayed } = useLibrary()
@@ -67,6 +68,7 @@ function MiniResults({ games }: { games: MockGame[] }) {
 }
 
 export default function Library() {
+  usePageMeta({ title: 'Your library', noindex: true })
   const lib = useLibrary()
   const navigate = useNavigate()
   const [params] = useSearchParams()
