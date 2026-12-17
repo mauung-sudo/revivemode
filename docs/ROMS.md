@@ -51,4 +51,12 @@ Notes:
 
 ## Already hosted (nothing to download)
 
-µCity (Game Boy homebrew) and Test Pattern (NES) play straight away.
+Free homebrew that plays straight away (licenses and sources in `web/public/games/licenses/`):
+
+- µCity (Game Boy)
+- Concentration Room, Thwaite (NES)
+- Libbet and the Magic Floor (Game Boy)
+- Super Sudoku (SNES)
+- KłełeAtoms, Retail Clerk '89 (Sega Genesis)
+- Berta and Butterflies (Atari 2600)
+- Test Pattern (NES, a test ROM)

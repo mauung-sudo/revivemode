@@ -63,6 +63,14 @@ export const GAMES: MockGame[] = [
   { id: 'test-pattern', title: 'Test Pattern', platform: 'NES', genre: 'Puzzle', year: 2026, cover: c('test-pattern.webp'), players: 1, file: '/games/test-pattern.nes', license: 'CC0-1.0' },
   { id: 'ucity', title: 'µCity', platform: 'Game Boy', genre: 'Simulation', year: 2017, cover: c('ucity.webp'), players: 1, file: '/games/ucity.gbc', license: 'GPL-3.0-or-later; art and music CC BY-SA 4.0', author: 'Antonio Niño Díaz (AntonioND)', source: 'https://codeberg.org/SkyLyrac/ucity' },
   { id: 'darkstalkers', title: 'Darkstalkers', platform: 'Arcade', genre: 'Fighting', year: 1994, cover: c('darkstalkers.webp'), players: 2 },
+  // Free homebrew, hosted unmodified with their licenses in public/games/licenses/.
+  { id: 'concentration-room', title: 'Concentration Room', platform: 'NES', genre: 'Puzzle', year: 2010, cover: c('concentration-room.webp'), players: 2, file: '/games/concentration-room.nes', license: 'GPL-3.0-or-later', author: 'Damian Yerrick (pinobatch)', source: 'https://github.com/pinobatch/croom-nes' },
+  { id: 'thwaite', title: 'Thwaite', platform: 'NES', genre: 'Shooter', year: 2011, cover: c('thwaite.webp'), players: 2, file: '/games/thwaite.nes', license: 'GPL-3.0-or-later', author: 'Damian Yerrick (pinobatch)', source: 'https://github.com/pinobatch/thwaite-nes' },
+  { id: 'libbet', title: 'Libbet and the Magic Floor', platform: 'Game Boy', genre: 'Puzzle', year: 2018, cover: c('libbet.webp'), players: 1, file: '/games/libbet.gb', license: 'Zlib', author: 'Damian Yerrick (pinobatch)', source: 'https://github.com/pinobatch/libbet' },
+  { id: 'super-sudoku', title: 'Super Sudoku', platform: 'SNES', genre: 'Puzzle', year: 2019, cover: c('super-sudoku.webp'), players: 1, file: '/games/super-sudoku.sfc', license: 'MIT', author: 'Raphaël Assenat (raphnet)', source: 'https://github.com/raphnet/super_sudoku' },
+  { id: 'kleleatoms', title: 'KłełeAtoms', platform: 'Sega Genesis', genre: 'Puzzle', year: 2022, cover: c('kleleatoms.webp'), players: 4, file: '/games/kleleatoms.md', license: 'MIT', author: 'Nightwolf-47', source: 'https://github.com/Nightwolf-47/KleleAtoms-MD' },
+  { id: 'retail-clerk-89', title: 'Retail Clerk ’89', platform: 'Sega Genesis', genre: 'Adventure', year: 2020, cover: c('retail-clerk-89.webp'), players: 1, file: '/games/retail-clerk-89.md', license: 'MIT code; story and art CC BY-SA 4.0', author: 'Hugues Johnson', source: 'https://github.com/huguesjohnson/RetailClerk89' },
+  { id: 'berta-and-butterflies', title: 'Berta and Butterflies', platform: 'Atari', genre: 'Action', year: 2024, cover: c('berta-and-butterflies.webp'), players: 1, file: '/games/berta-and-butterflies.a26', license: 'MIT', author: 'vandalton', source: 'https://github.com/vandalton/BertaAndButterflies' },
 ]
 
 export const PLATFORMS: { slug: string; name: Platform; banner?: string }[] = [

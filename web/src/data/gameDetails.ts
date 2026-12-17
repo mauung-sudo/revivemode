@@ -251,6 +251,55 @@ const INFO: Record<string, GameInfo> = {
       'A fast 2D fighter with chain combos, powered-up special moves and the ability to cancel a block into an attack. Each fighter has very animated, expressive moves.',
     screenshots: [],
   },
+  'concentration-room': {
+    publisher: 'Damian Yerrick (homebrew)',
+    plot: 'An accident at the Hombon Lab has released a strange substance, and the only way out of each room is to clear it. A homebrew take on the classic card-matching game, made for the NES.',
+    gameplay:
+      'Flip two cards at a time and remember where each picture is hiding. Play a story mode, a solitaire mode against the clock, a two-player game, or take on the computer. Find every pair to clear the room.',
+    screenshots: ['/assets/game/shots/concentration-room-1.png', '/assets/game/shots/concentration-room-2.png', '/assets/game/shots/concentration-room-3.png'],
+  },
+  thwaite: {
+    publisher: 'Damian Yerrick (homebrew)',
+    plot: 'Missiles are falling on the small town of Thwaite, and you are the only one who can protect its houses. An NES homebrew inspired by arcade missile-defence games.',
+    gameplay:
+      'Move the crosshair with the D-pad and fire with A or B to burst fireworks in the path of incoming missiles. Each wave gets faster. Play alone, or team up with a second player who guards the other half of the town.',
+    screenshots: ['/assets/game/shots/thwaite-1.png', '/assets/game/shots/thwaite-2.png', '/assets/game/shots/thwaite-3.png'],
+  },
+  libbet: {
+    publisher: 'Damian Yerrick (homebrew)',
+    plot: 'While tidying her basement, Libbet finds a passage to an empty hall whose floor has a strange pattern, and rolls in to investigate.',
+    gameplay:
+      'Roll Libbet across each floor to light up every tile, jumping over gaps and planning a route so you don’t get stuck. A short, clever puzzle game for the Game Boy, with a progress bar showing how much of the floor is done.',
+    screenshots: ['/assets/game/shots/libbet-1.png', '/assets/game/shots/libbet-2.png', '/assets/game/shots/libbet-3.png'],
+  },
+  'super-sudoku': {
+    publisher: 'Raphaël Assenat (homebrew)',
+    plot: 'Classic Sudoku on the Super Nintendo: no story, just a hundred puzzles waiting to be solved.',
+    gameplay:
+      'Pick a built-in puzzle from simple to expert, or start from an empty grid. Move the cursor, place digits, ask for a hint, and watch the timer. It even has an auto-solver for when you give up.',
+    screenshots: ['/assets/game/shots/super-sudoku-1.png', '/assets/game/shots/super-sudoku-2.png', '/assets/game/shots/super-sudoku-3.png'],
+  },
+  kleleatoms: {
+    publisher: 'Nightwolf-47 (homebrew)',
+    plot: 'A Mega Drive port of KłełeAtoms, a chain-reaction strategy game where players fight to take over the board with their atoms.',
+    gameplay:
+      'Take turns placing atoms on the grid. When a cell holds too many it explodes into its neighbours and captures them, setting off chain reactions. Up to four players, human or computer, battle until one colour owns the board.',
+    screenshots: ['/assets/game/shots/kleleatoms-1.png', '/assets/game/shots/kleleatoms-2.png', '/assets/game/shots/kleleatoms-3.png'],
+  },
+  'retail-clerk-89': {
+    publisher: 'Hugues Johnson (homebrew)',
+    plot: 'It is the 1989 Christmas season at the mall, and you work at a store there. Over eight in-game days you get to know the staff and customers, and your choices lead to one of three endings.',
+    gameplay:
+      'A short story-driven adventure inspired by late-80s role-playing games. Walk around the mall, talk to people, make dialogue choices and check the status screen and map. Progress is saved so you can come back to it.',
+    screenshots: ['/assets/game/shots/retail-clerk-89-1.png', '/assets/game/shots/retail-clerk-89-2.png', '/assets/game/shots/retail-clerk-89-3.png'],
+  },
+  'berta-and-butterflies': {
+    publisher: 'vandalton (homebrew)',
+    plot: 'Berta is out in the meadow with her butterfly net, and the butterflies are not making it easy.',
+    gameplay:
+      'A “Game & Watch”-style game for the Atari 2600. Swing Berta’s net left and right to catch butterflies as they flutter down. Each catch adds to your score, and the pace picks up as you go.',
+    screenshots: ['/assets/game/shots/berta-and-butterflies-1.png', '/assets/game/shots/berta-and-butterflies-2.png', '/assets/game/shots/berta-and-butterflies-3.png'],
+  },
   ucity: {
     publisher: 'Antonio Niño Díaz (homebrew)',
     plot: 'An open-source city builder made for the Game Boy Color in 2017. You are the mayor of a small town and decide where homes, shops, factories and roads go as it grows into a city.',

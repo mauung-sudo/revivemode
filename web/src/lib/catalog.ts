@@ -62,8 +62,11 @@ if (supabase) {
         ...(r.publisher ? { author: r.publisher } : {}),
         ...(r.source_url ? { source: r.source_url } : {}),
       }))
+      // Bundled games not in the table yet (e.g. a migration not applied) still show.
+      const inDb = new Set(games.map((g) => g.id))
+      const merged = [...games, ...GAMES.filter((g) => !inDb.has(g.id))]
       const featured = rows.filter((r) => r.featured).map((r) => r.id)
-      state = make(games, featured.length ? featured : state.featuredIds)
+      state = make(merged, featured.length ? featured : state.featuredIds)
       listeners.forEach((l) => l())
     })
 }
